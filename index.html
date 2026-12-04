@@ -3,490 +3,232 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Álvaro Borges — Desenvolvedor Front-end</title>
-  <meta name="description"
-    content="Álvaro Borges, desenvolvedor front-end em Uberlândia, MG. Landing pages, sites institucionais e sistemas web sob medida.">
-  <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230a0e14'/%3E%3Ctext x='50' y='62' font-size='40' font-family='monospace' fill='%237aa2f7' text-anchor='middle'%3E%3C/%3E%3C/text%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Álvaro Borges | Criação de sites em Uberlândia</title>
+  <meta name="description" content="Sites e sistemas sob medida para empresas. Álvaro Borges, desenvolvedor web em Uberlândia, MG. Veja os projetos e peça um orçamento pelo WhatsApp.">
+  <link rel="canonical" href="https://alvaro-dev-borges.vercel.app/">
+  <meta name="theme-color" content="#040a16">
+
+  <!-- Prévia ao compartilhar o link (WhatsApp, Instagram, LinkedIn) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://alvaro-dev-borges.vercel.app/">
+  <meta property="og:title" content="Álvaro Borges | Criação de sites em Uberlândia">
+  <meta property="og:description" content="Sites e sistemas sob medida para empresas.">
+  <meta property="og:image" content="https://alvaro-dev-borges.vercel.app/assets/compartilhar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <!-- Aplica o tema salvo antes da primeira pintura, para a tela não piscar -->
+  <script>
+    try { if (localStorage.getItem('tema') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) { }
+  </script>
+  <script src="script.js" defer></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "Álvaro Borges",
+      "description": "Criação de sites e sistemas sob medida para empresas.",
+      "url": "https://alvaro-dev-borges.vercel.app/",
+      "image": "https://alvaro-dev-borges.vercel.app/assets/compartilhar.jpg",
+      "telephone": "+55 34 99227-6929",
+      "address": { "@type": "PostalAddress", "addressLocality": "Uberlândia", "addressRegion": "MG", "addressCountry": "BR" },
+      "sameAs": ["https://github.com/alvaroeborges", "https://www.linkedin.com/in/alvaroborgesdev", "https://www.instagram.com/alvaroeborges/"]
+    }
+  </script>
 </head>
 
-<body>
+<body id="inicio">
 
-  <!-- Filtro de refração do liquid glass (usado via backdrop-filter no Chromium) -->
+  <!-- Logo AB (vetorizada do pôster). A cor do "A" muda com o tema via CSS -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <filter id="liquid-glass" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="2" seed="7" result="noise" />
-      <feGaussianBlur in="noise" stdDeviation="2.5" result="softNoise" />
-      <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="34" xChannelSelector="R" yChannelSelector="G" />
-    </filter>
+    <linearGradient id="ab-a" x1="0" y1="0" x2="0" y2="1"><stop offset=".25" stop-color="var(--logo-a-top)"/><stop offset="1" stop-color="var(--logo-a-bottom)"/></linearGradient>
+    <linearGradient id="ab-b1" x1=".35" y1="0" x2=".75" y2="1"><stop offset=".25" stop-color="#00eefa"/><stop offset="1" stop-color="#0899ec"/></linearGradient>
+    <linearGradient id="ab-b2" x1="0" y1=".2" x2="1" y2=".7"><stop offset=".08" stop-color="#00dcff"/><stop offset=".55" stop-color="#0a9dff"/><stop offset="1" stop-color="#0070ff"/></linearGradient>
+    <linearGradient id="ab-c" x1="0" y1="0" x2="1" y2="1"><stop offset=".2" stop-color="#0cc4f7"/><stop offset="1" stop-color="#0a80ff"/></linearGradient>
+    <symbol id="logo-mark" viewBox="40 50 1350 670"><path fill="url(#ab-b1)" d="M636 60H1100C1215 60 1298 145 1298 255C1298 292 1288 318 1272 342L1200 380L1100 314C1131 314 1152 290 1152 260C1152 228 1130 206 1095 206H750Z"/><path fill="url(#ab-b2)" d="M825 314H1150C1290 314 1382 400 1382 515C1382 630 1295 713 1170 713H1044Q1005 643 958 580H1160C1207 580 1236 555 1236 515C1236 475 1207 450 1160 450H930Z"/><path fill="url(#ab-a)" d="M550 57L958 580Q1005 643 1044 713H940Q895 713 862 672L550 272L220 713H48Z"/><path fill="url(#ab-c)" d="M460 547H495V562L438 618L488 668V689H455L390 618ZM565 527H600L530 713H494ZM655 547H617V562L668 618L615 668V689H655L719 618Z"/></symbol>
   </svg>
 
-  <!-- ===== BARRA DE ABAS (NAVEGAÇÃO) ===== -->
-  <header class="tabbar glass glass--refract" id="tabbar">
-    <div class="tabbar__brand">
-      <span class="tabbar__logo">&lt;AB/&gt;</span>
-    </div>
-    <nav class="tabbar__tabs" aria-label="Navegação principal">
-      <a href="#inicio" class="tab is-active" data-tab="inicio">
-        <span class="tab__dot"></span> inicio.js
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <div class="topo__linha">
+      <a href="#inicio" class="topo__marca" aria-label="Álvaro Borges, voltar ao início">
+        <svg class="logo-mark" aria-hidden="true"><use href="#logo-mark"></use></svg>
       </a>
-      <a href="#sobre" class="tab" data-tab="sobre">
-        <span class="tab__dot"></span> sobre.js
-      </a>
-      <a href="#servicos" class="tab" data-tab="servicos">
-        <span class="tab__dot"></span> servicos.js
-      </a>
-      <a href="#projetos" class="tab" data-tab="projetos">
-        <span class="tab__dot"></span> projetos.js
-      </a>
-      <a href="#contato" class="tab" data-tab="contato">
-        <span class="tab__dot"></span> contato.js
-      </a>
-    </nav>
-    <div class="tabbar__actions">
-      <button type="button" class="theme-toggle" id="themeToggle" aria-pressed="false"
-        aria-label="Alternar para tema claro">
-        <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-          stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path
-            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41">
-          </path>
-        </svg>
-        <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      <nav class="topo__nav" aria-label="Principal">
+        <a href="#projetos">Projetos</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#processo">Como funciona</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <button type="button" class="icone" id="tema" aria-label="Tema claro" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+          <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"></path>
         </svg>
       </button>
-
-      <a class="tabbar__cta"
-        href="https://wa.me/5534992276929?text=Ol%C3%A1%2C%20Alvaro!%20Vi%20seu%20site%20e%20quero%20conversar%20sobre%20um%20projeto."
-        target="_blank" rel="noopener">
-        Falar no Whatsapp
-      </a>
-
-      <button type="button" class="tabbar__menu-btn" id="menuBtn" aria-label="Abrir navegação rápida"
-        aria-haspopup="dialog" aria-expanded="false">
-        <span></span><span></span><span></span>
+      <a class="btn btn--menor" href="https://wa.me/5534992276929?text=Ol%C3%A1%2C%20Alvaro!%20Vi%20seu%20site%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">WhatsApp</a>
+      <button type="button" class="icone topo__menu" popovertarget="menu" aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 8h16M4 16h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
       </button>
     </div>
   </header>
 
-  <main>
+  <nav class="menu" id="menu" popover aria-label="Menu">
+    <a href="#projetos">Projetos</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#processo">Como funciona</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#contato">Contato</a>
+  </nav>
 
-    <!-- ===== HERO ===== -->
-    <section id="inicio" class="hero">
-      <div class="hero__gutter" aria-hidden="true"></div>
+  <main id="conteudo">
 
-      <div class="hero__content">
-        <p class="eyebrow reveal">// Desenvolvedor Front-End · </p>
-
-        <h1 class="hero__title reveal">
-          Álvaro<span class="text-purple">Borges</span>
-        </h1>
-
-        <p class="hero__typed reveal">
-          <span class="text-dim">construindo</span>
-          <span id="typedText" class="text-blue"></span><span class="cursor" aria-hidden="true"></span>
-        </p>
-
-        <p class="hero__lead reveal">
-          Transformo ideias em sites rápidos, responsivos e fáceis de usar.
-          Do primeiro esboço ao deploy, cuido de cada detalhe do seu projeto
-          front-end como se fosse o meu.
-        </p>
-
-        <div class="hero__cta reveal">
-          <a href="https://wa.me/5534992276929?text=Ol%C3%A1%2C%20Alvaro!%20Vi%20seu%20site%20e%20quero%20conversar%20sobre%20um%20projeto."
-            class="btn btn--primary" target="_blank" rel="noopener">
-            <span class="text-dim">function</span> contratar<span class="text-dim">()</span>
-          </a>
-          <a href="#projetos" class="btn btn--ghost">
-            <span class="text-dim">function</span> verProjetos<span class="text-dim">()</span>
-          </a>
-        </div>
-
-        <div class="hero__meta reveal" aria-hidden="true">
-          <pre class="code-chip glass glass--refract"><code><span class="text-dim">const</span> <span class="text-blue">disponibilidade</span> = {
-  status: <span class="text-green">"aberto a novos projetos"</span>,
-  local: <span class="text-green">"Uberlândia, MG"</span>,
-  resposta: <span class="text-green">"&lt; 24h"</span>,
-};</code></pre>
+    <!-- ===== ABERTURA ===== -->
+    <section class="hero">
+      <div class="hero__texto">
+        <h1>Seu negócio merece um site à altura.</h1>
+        <p>Sou Álvaro Borges, desenvolvedor web em Uberlândia. Crio sites e sistemas sob medida para empresas, da
+          primeira conversa à publicação.</p>
+        <div class="hero__acoes">
+          <a class="btn" href="https://wa.me/5534992276929?text=Ol%C3%A1%2C%20Alvaro!%20Vi%20seu%20site%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Pedir orçamento</a>
+          <a class="btn btn--linha" href="#projetos">Ver projetos</a>
         </div>
       </div>
-
-      <div class="hero__scene" aria-hidden="true">
-        <div class="cube-stage" id="cubeStage">
-          <div class="cube">
-            <div class="cube__face cube__face--front">&lt;/&gt;</div>
-            <div class="cube__face cube__face--back">{ }</div>
-            <div class="cube__face cube__face--right">JS</div>
-            <div class="cube__face cube__face--left">CSS</div>
-            <div class="cube__face cube__face--top">HTML</div>
-            <div class="cube__face cube__face--bottom">GIT</div>
-          </div>
-        </div>
-        <span class="floating-symbol" data-depth="0.6" style="top:12%; left:8%;">&lt;/&gt;</span>
-        <span class="floating-symbol" data-depth="0.3" style="top:70%; left:12%;">;</span>
-        <span class="floating-symbol" data-depth="0.5" style="top:20%; left:85%;">{ }</span>
-        <span class="floating-symbol" data-depth="0.4" style="top:80%; left:80%;">#</span>
-        <span class="floating-symbol" data-depth="0.7" style="top:50%; left:92%;">=&gt;</span>
+      <!-- Recortes de projetos reais, inclinados como a barra do </> da logo -->
+      <div class="cortes">
+        <a href="#projeto-rdc" aria-label="Ver o projeto RDC Real Detail Car"><img src="assets/corte-rdc.webp" width="400" height="714" alt=""></a>
+        <a href="#projeto-ws" aria-label="Ver o projeto WS Automotive"><img src="assets/corte-ws.webp" width="400" height="714" alt=""></a>
+        <a href="#projeto-odonto" aria-label="Ver o projeto Essential Odontologia"><img src="assets/corte-odonto.webp" width="400" height="714" alt=""></a>
+        <a href="#projeto-pulse" aria-label="Ver o projeto Pulse Criative MKT"><img src="assets/corte-pulse.webp" width="400" height="714" alt=""></a>
       </div>
-
-      <a href="#sobre" class="scroll-hint" aria-label="Rolar para a próxima seção">
-        <span></span> scroll
-      </a>
     </section>
 
-    <!-- ===== SOBRE ===== -->
-    <section id="sobre" class="sobre">
-      <p class="section-eyebrow reveal">sobre.js</p>
-      <h2 class="section-title reveal">Quem escreve o código</h2>
-
-      <div class="sobre__grid">
-        <div class="terminal reveal">
-          <div class="terminal__header">
-            <span class="dot dot--red"></span>
-            <span class="dot dot--yellow"></span>
-            <span class="dot dot--green"></span>
-            <span class="terminal__title">bash — whoami</span>
-          </div>
-          <div class="terminal__body" id="terminalBody">
-            <p class="term-line"><span class="prompt">alvaro@dev</span><span class="text-dim">:~$</span> whoami</p>
-            <p class="term-out" data-line>Sou o Álvaro, desenvolvedor front-end de Uberlândia, MG.</p>
-            <p class="term-out" data-line>Transformo ideias em interfaces rápidas, responsivas e fáceis de usar.</p>
-            <p class="term-out" data-line>Trabalho todos os dias com HTML, CSS e JavaScript — e estou sempre aprendendo
-              mais.</p>
-            <p class="term-out" data-line>Gosto de cuidar dos detalhes: cada animação e cada pixel tem um motivo pra
-              estar ali.</p>
-            <p class="term-line"><span class="prompt">alvaro@dev</span><span class="text-dim">:~$</span> <span
-                class="term-cursor"></span></p>
-          </div>
-        </div>
-
-        <div class="profile-card reveal">
-          <div class="profile-card__avatar">AB</div>
-          <dl class="profile-card__facts">
-            <div>
-              <dt>nome</dt>
-              <dd>Álvaro Borges</dd>
-            </div>
-            <div>
-              <dt>função</dt>
-              <dd>Desenvolvedor Front-end</dd>
-            </div>
-            <div>
-              <dt>local</dt>
-              <dd>Uberlândia, MG</dd>
-            </div>
-            <div>
-              <dt>foco</dt>
-              <dd>HTML, CSS &amp; JavaScript</dd>
-            </div>
-            <div>
-              <dt>modelo</dt>
-              <dd>Remoto, híbrido ou presencial</dd>
-            </div>
-            <div>
-              <dt>status</dt>
-              <dd><span class="status-dot"></span> disponível</dd>
-            </div>
-          </dl>
-        </div>
+    <!-- ===== PROJETOS ===== -->
+    <section id="projetos">
+      <h2>Projetos recentes</h2>
+      <div class="projetos">
+        <article class="projeto" id="projeto-rdc">
+          <img src="assets/rdc-1200.webp" srcset="assets/rdc-640.webp 640w, assets/rdc-1200.webp 1200w"
+            sizes="(max-width: 760px) 92vw, 570px" width="1200" height="750" loading="lazy" decoding="async"
+            alt="Página inicial do site RDC Real Detail Car">
+          <h3>RDC Real Detail Car</h3>
+          <p class="projeto__tipo">Estética automotiva em Uberlândia, MG</p>
+          <p>Catálogo de serviços, galeria de trabalhos e agendamento pelo WhatsApp.</p>
+        </article>
+        <article class="projeto" id="projeto-ws">
+          <img src="assets/ws-1200.webp" srcset="assets/ws-640.webp 640w, assets/ws-1200.webp 1200w"
+            sizes="(max-width: 760px) 92vw, 570px" width="1200" height="750" loading="lazy" decoding="async"
+            alt="Página inicial do site WS Automotive">
+          <h3>WS Automotive</h3>
+          <p class="projeto__tipo">Oficina mecânica em Prata, MG</p>
+          <p>Serviços, perguntas frequentes e uma área para agendar a visita.</p>
+        </article>
+        <article class="projeto" id="projeto-odonto">
+          <img src="assets/odonto-1200.webp" srcset="assets/odonto-640.webp 640w, assets/odonto-1200.webp 1200w"
+            sizes="(max-width: 760px) 92vw, 570px" width="1200" height="750" loading="lazy" decoding="async"
+            alt="Página inicial do site Essential Odontologia">
+          <h3>Essential Odontologia</h3>
+          <p class="projeto__tipo">Clínica odontológica em Alfenas, MG</p>
+          <p>Tratamentos, equipe e dúvidas dos pacientes, com agendamento pelo WhatsApp.</p>
+        </article>
+        <article class="projeto" id="projeto-pulse">
+          <img src="assets/pulse-1200.webp" srcset="assets/pulse-640.webp 640w, assets/pulse-1200.webp 1200w"
+            sizes="(max-width: 760px) 92vw, 570px" width="1200" height="750" loading="lazy" decoding="async"
+            alt="Página inicial do site Pulse Criative MKT">
+          <h3>Pulse Criative MKT</h3>
+          <p class="projeto__tipo">Agência de marketing</p>
+          <p>Site institucional animado, com serviços, processo e projetos da agência.</p>
+        </article>
       </div>
     </section>
 
     <!-- ===== SERVIÇOS ===== -->
     <section id="servicos" class="servicos">
-      <p class="section-eyebrow reveal">servicos.js</p>
-      <h2 class="section-title reveal">O que eu entrego</h2>
-      <p class="section-lead reveal">Serviços pensados pro seu site sair do papel e funcionar de verdade — em qualquer
-        tela.</p>
-
-      <div class="cards-grid">
-        <article class="service-card reveal" data-tilt>
-          <span class="service-card__tag">.html</span>
-          <h3>Landing Pages</h3>
-          <p>Páginas de alta conversão para produtos, eventos e lançamentos, com foco em velocidade e clareza.</p>
-        </article>
-
-        <article class="service-card reveal" data-tilt>
-          <span class="service-card__tag">.css</span>
-          <h3>Sites Institucionais</h3>
-          <p>Presença profissional para negócios locais, com design responsivo e identidade visual própria.</p>
-        </article>
-
-        <article class="service-card reveal" data-tilt>
-          <span class="service-card__tag">.js</span>
-          <h3>Sistemas Web Sob Medida</h3>
-          <p>Pequenas aplicações e ferramentas internas para organizar processos do seu negócio.</p>
-        </article>
-
-        <article class="service-card reveal" data-tilt>
-          <span class="service-card__tag">.git</span>
-          <h3>Manutenção &amp; Suporte</h3>
-          <p>Correções, atualizações e melhorias contínuas para manter seu site sempre no ar e em dia.</p>
-        </article>
-
-        <article class="service-card reveal" data-tilt>
-          <span class="service-card__tag">.api</span>
-          <h3>Integração de APIs</h3>
-          <p>Conecto seu site a WhatsApp, consulta de CEP, formulários e outros serviços externos.</p>
-        </article>
-
-        <article class="service-card reveal" data-tilt>
-          <span class="service-card__tag">.md</span>
-          <h3>Consultoria Técnica</h3>
-          <p>Revisão de código e orientação técnica pra quem já tem um projeto e quer evoluir com segurança.</p>
-        </article>
-      </div>
+      <h2>O que eu faço</h2>
+      <dl>
+        <div>
+          <dt>Landing pages</dt>
+          <dd>Uma página com um objetivo claro: vender um produto, divulgar um evento ou receber contatos.</dd>
+        </div>
+        <div>
+          <dt>Sites institucionais</dt>
+          <dd>Sua empresa, seus serviços e seus contatos bem apresentados, no celular e no computador.</dd>
+        </div>
+        <div>
+          <dt>Sistemas sob medida</dt>
+          <dd>Ferramentas que organizam a rotina do negócio, com integração a WhatsApp, CEP e outros serviços.</dd>
+        </div>
+      </dl>
     </section>
 
-    <!-- ===== PROCESSO (git log) ===== -->
-    <section id="processo" class="processo">
-      <p class="section-eyebrow reveal">git log --processo</p>
-      <h2 class="section-title reveal">Como o projeto anda</h2>
-
-      <ol class="gitlog">
-        <li class="gitlog__item reveal">
-          <span class="gitlog__hash">a3f9c1e</span>
-          <div>
-            <h3>briefing</h3>
-            <p>Entendo seu objetivo, seu público e as referências que você já tem em mente.</p>
-          </div>
+    <!-- ===== COMO FUNCIONA ===== -->
+    <section id="processo">
+      <h2>Como funciona</h2>
+      <ol class="etapas">
+        <li>
+          <h3>Conversa</h3>
+          <p>Entendo seu objetivo, seu público e as referências que você já tem.</p>
         </li>
-        <li class="gitlog__item reveal">
-          <span class="gitlog__hash">7b02d4a</span>
-          <div>
-            <h3>protótipo</h3>
-            <p>Estrutura e fluxo de telas definidos antes de qualquer linha de código.</p>
-          </div>
+        <li>
+          <h3>Protótipo</h3>
+          <p>Você vê a estrutura das telas antes de eu começar a programar.</p>
         </li>
-        <li class="gitlog__item reveal">
-          <span class="gitlog__hash">e88f120</span>
-          <div>
-            <h3>desenvolvimento</h3>
-            <p>HTML, CSS e JS organizados, comentados e prontos pra crescer junto com o negócio.</p>
-          </div>
+        <li>
+          <h3>Desenvolvimento</h3>
+          <p>Construo o site e testo em celulares e navegadores diferentes.</p>
         </li>
-        <li class="gitlog__item reveal">
-          <span class="gitlog__hash">c451aa9</span>
-          <div>
-            <h3>testes</h3>
-            <p>Responsividade, performance e compatibilidade checadas em diferentes navegadores.</p>
-          </div>
-        </li>
-        <li class="gitlog__item reveal">
-          <span class="gitlog__hash">f0091de</span>
-          <div>
-            <h3>entrega</h3>
-            <p>Site no ar, com acompanhamento para ajustes finais e primeiras dúvidas.</p>
-          </div>
+        <li>
+          <h3>Entrega</h3>
+          <p>Publico o site e acompanho os ajustes finais com você.</p>
         </li>
       </ol>
     </section>
 
-    <!-- ===== STACK ===== -->
-    <section id="stack" class="stack">
-      <p class="section-eyebrow reveal">package.json</p>
-      <h2 class="section-title reveal">Dependências principais</h2>
-
-      <div class="stack__panel reveal">
-        <pre
-          class="stack__code"><code><span class="text-dim">{</span>
-  <span class="text-blue">"dependencies"</span><span class="text-dim">:</span> <span class="text-dim">{</span></code></pre>
-
-        <ul class="stack__list">
-          <li class="stack__row" data-level="95">
-            <span class="stack__name">"html5"</span><span class="text-dim">:</span>
-            <span class="stack__bar"><span class="stack__fill"></span></span>
-            <span class="stack__value">"^5.0"</span>
-          </li>
-          <li class="stack__row" data-level="90">
-            <span class="stack__name">"css3"</span><span class="text-dim">:</span>
-            <span class="stack__bar"><span class="stack__fill"></span></span>
-            <span class="stack__value">"^3.0"</span>
-          </li>
-          <li class="stack__row" data-level="85">
-            <span class="stack__name">"javascript"</span><span class="text-dim">:</span>
-            <span class="stack__bar"><span class="stack__fill"></span></span>
-            <span class="stack__value">"^ES2023"</span>
-          </li>
-          <li class="stack__row" data-level="80">
-            <span class="stack__name">"git-github"</span><span class="text-dim">:</span>
-            <span class="stack__bar"><span class="stack__fill"></span></span>
-            <span class="stack__value">"^2.0"</span>
-          </li>
-          <li class="stack__row" data-level="75">
-            <span class="stack__name">"design-responsivo"</span><span class="text-dim">:</span>
-            <span class="stack__bar"><span class="stack__fill"></span></span>
-            <span class="stack__value">"^1.0"</span>
-          </li>
-          <li class="stack__row" data-level="60">
-            <span class="stack__name">"react"</span><span class="text-dim">:</span>
-            <span class="stack__bar"><span class="stack__fill"></span></span>
-            <span class="stack__value">"em-aprendizado"</span>
-          </li>
-        </ul>
-
-        <pre class="stack__code"><code>  <span class="text-dim">}</span>
-<span class="text-dim">}</span></code></pre>
+    <!-- ===== SOBRE ===== -->
+    <section id="sobre" class="sobre">
+      <div>
+        <h2>Você fala direto com quem faz</h2>
+        <p>Cuido pessoalmente de cada etapa do projeto, do desenho das telas ao código. Trabalho com HTML, CSS e
+          JavaScript para entregar páginas leves, que abrem rápido e são fáceis de usar.</p>
+        <p>Atendo presencialmente em Uberlândia ou a distância.</p>
       </div>
-    </section>
-
-    <!-- ===== PROJETOS ===== -->
-    <section id="projetos" class="projetos">
-      <p class="section-eyebrow reveal">projetos.js</p>
-      <h2 class="section-title reveal">Trabalhos recentes</h2>
-      <p class="section-lead reveal">Uma amostra do que já construí. O código de tudo isso está aberto no GitHub.</p>
-
-      <div class="cards-grid cards-grid--projects">
-        <article class="project-card reveal">
-          <div class="project-card__top">
-            <span class="project-card__tag">portfólio</span>
-          </div>
-          <h3>Portfólio Pessoal</h3>
-          <p>Site pessoal com terminal animado, polígono 3D rotativo e barras de habilidade que se atualizam sozinhas
-            com dados reais do GitHub.</p>
-          <ul class="project-card__stack">
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>JavaScript</li>
-            <li>GitHub API</li>
-          </ul>
-        </article>
-
-        <article class="project-card reveal">
-          <div class="project-card__top">
-            <span class="project-card__tag">cliente</span>
-          </div>
-          <h3>RDC Estética Automotiva</h3>
-          <p>Landing page para uma estética automotiva de Uberlândia, com animação de brilho no herói, contador de anos
-            de atuação e contato direto via WhatsApp.</p>
-          <ul class="project-card__stack">
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>JavaScript</li>
-          </ul>
-        </article>
-
-        <a class="project-card project-card--cta reveal" href="https://github.com/alvaroeborges" target="_blank"
-          rel="noopener">
-          <h3>Ver todos no GitHub</h3>
-          <p>github.com/alvaroeborges</p>
-          <span class="project-card__arrow">&rarr;</span>
-        </a>
-      </div>
+      <img src="assets/poster-2.webp" width="1055" height="1491" loading="lazy" decoding="async"
+        alt="Pôster de Álvaro Borges: desenvolvimento que conecta ideias. WhatsApp (34) 99227-6929.">
     </section>
 
     <!-- ===== CONTATO ===== -->
     <section id="contato" class="contato">
-      <p class="section-eyebrow reveal">contato.js</p>
-      <h2 class="section-title reveal">Bora tirar o projeto do papel?</h2>
-
-      <div class="contact-terminal reveal">
-        <div class="terminal__header">
-          <span class="dot dot--red"></span>
-          <span class="dot dot--yellow"></span>
-          <span class="dot dot--green"></span>
-          <span class="terminal__title">bash — contato</span>
-        </div>
-        <div class="terminal__body">
-          <p class="term-line"><span class="prompt">alvaro@dev</span><span class="text-dim">:~$</span> ./contato
-            --listar</p>
-
-          <div class="contact-links">
-            <a class="contact-link"
-              href="https://wa.me/5534992276929?text=Ol%C3%A1%2C%20Alvaro!%20Vi%20seu%20site%20e%20quero%20conversar%20sobre%20um%20projeto."
-              target="_blank" rel="noopener">
-              <span class="contact-link__key">whatsapp</span>
-              <span class="contact-link__val">(34) 99227-6929</span>
-            </a>
-            <a class="contact-link" href="mailto:alvaro.eborges@gmail.com">
-              <span class="contact-link__key">email</span>
-              <span class="contact-link__val">alvaro.eborges@gmail.com</span>
-            </a>
-            <a class="contact-link" href="https://github.com/alvaroeborges" target="_blank" rel="noopener">
-              <span class="contact-link__key">github</span>
-              <span class="contact-link__val">@alvaroeborges</span>
-            </a>
-            <a class="contact-link" href="https://www.linkedin.com/in/alvaroborgesdev" target="_blank" rel="noopener">
-              <span class="contact-link__key">linkedin</span>
-              <span class="contact-link__val">/in/alvaroborgesdev</span>
-            </a>
-            <a class="contact-link" href="https://www.instagram.com/alvaroeborges/" target="_blank" rel="noopener">
-              <span class="contact-link__key">instagram</span>
-              <span class="contact-link__val">@alvaroeborges</span>
-            </a>
-          </div>
-
-          <p class="term-line"><span class="prompt">alvaro@dev</span><span class="text-dim">:~$</span> <span
-              class="term-cursor"></span></p>
-        </div>
+      <div>
+        <h2>Vamos conversar sobre o seu projeto?</h2>
+        <p>Me conte o que você precisa. Respondo em até 24 horas.</p>
+        <a class="btn" href="https://wa.me/5534992276929?text=Ol%C3%A1%2C%20Alvaro!%20Vi%20seu%20site%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Chamar no WhatsApp</a>
       </div>
-
-      <a href="https://wa.me/5534992276929?text=Ol%C3%A1%2C%20Alvaro!%20Vi%20seu%20site%20e%20quero%20conversar%20sobre%20um%20projeto."
-        class="btn btn--primary btn--big reveal" target="_blank" rel="noopener">
-        <span class="text-dim">function</span> iniciarConversa<span class="text-dim">()</span>
-      </a>
+      <ul>
+        <li><a href="tel:+5534992276929"><span>Telefone</span> (34) 99227-6929</a></li>
+        <li><a href="mailto:alvaro.eborges@gmail.com"><span>E-mail</span> alvaro.eborges@gmail.com</a></li>
+        <li><a href="https://www.instagram.com/alvaroeborges/" target="_blank" rel="noopener"><span>Instagram</span> @alvaroeborges</a></li>
+        <li><a href="https://www.linkedin.com/in/alvaroborgesdev" target="_blank" rel="noopener"><span>LinkedIn</span> alvaroborgesdev</a></li>
+        <li><a href="https://github.com/alvaroeborges" target="_blank" rel="noopener"><span>GitHub</span> alvaroeborges</a></li>
+      </ul>
     </section>
 
   </main>
 
-  <footer class="footer">
-    <span class="footer__logo">&lt;/&gt;</span>
-    <p>Desenvolvido por Álvaro Borges — © <span id="year"></span></p>
+  <footer class="rodape">
+    <svg class="logo-mark" aria-hidden="true"><use href="#logo-mark"></use></svg>
+    <p>Álvaro Borges. Uberlândia, MG.</p>
   </footer>
 
-  <!-- ===== COMMAND PALETTE (navegação rápida / menu mobile) ===== -->
-  <div class="cmdk" id="cmdk" hidden>
-    <div class="cmdk__backdrop" data-cmdk-close></div>
-    <div class="cmdk__panel glass glass--refract" role="dialog" aria-modal="true" aria-label="Navegação rápida">
-      <div class="cmdk__header">
-        <span class="cmdk__prompt">&gt;</span>
-        <input type="text" class="cmdk__input" id="cmdkInput" placeholder="Ir para uma seção..."
-          autocomplete="off" aria-label="Buscar seção">
-        <kbd class="cmdk__esc">esc</kbd>
-      </div>
-      <ul class="cmdk__list" id="cmdkList">
-        <li><button type="button" class="cmdk__item" data-target="#inicio"><span
-              class="cmdk__item-icon">01</span>inicio.js<span class="cmdk__item-hint">Início</span></button></li>
-        <li><button type="button" class="cmdk__item" data-target="#sobre"><span
-              class="cmdk__item-icon">02</span>sobre.js<span class="cmdk__item-hint">Quem sou eu</span></button></li>
-        <li><button type="button" class="cmdk__item" data-target="#servicos"><span
-              class="cmdk__item-icon">03</span>servicos.js<span class="cmdk__item-hint">O que eu entrego</span></button>
-        </li>
-        <li><button type="button" class="cmdk__item" data-target="#processo"><span
-              class="cmdk__item-icon">04</span>processo.js<span class="cmdk__item-hint">Como trabalho</span></button>
-        </li>
-        <li><button type="button" class="cmdk__item" data-target="#stack"><span
-              class="cmdk__item-icon">05</span>stack.js<span class="cmdk__item-hint">Tecnologias</span></button></li>
-        <li><button type="button" class="cmdk__item" data-target="#projetos"><span
-              class="cmdk__item-icon">06</span>projetos.js<span class="cmdk__item-hint">Trabalhos recentes</span></button>
-        </li>
-        <li><button type="button" class="cmdk__item" data-target="#contato"><span
-              class="cmdk__item-icon">07</span>contato.js<span class="cmdk__item-hint">Fale comigo</span></button>
-        </li>
-      </ul>
-    </div>
-  </div>
-
-  <a href="https://wa.me/5534992276929?text=Ol%C3%A1%2C%20Alvaro!%20Vi%20seu%20site%20e%20quero%20conversar%20sobre%20um%20projeto."
-    class="whatsapp-fab" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
-    <svg viewBox="0 0 32 32" width="26" height="26" fill="currentColor" aria-hidden="true">
-      <path
-        d="M16.01 3C9.38 3 4 8.35 4 14.94c0 2.3.65 4.44 1.78 6.27L4 29l8.03-2.1a12.9 12.9 0 0 0 4 .63c6.63 0 12-5.35 12-11.94C28.03 8.35 22.66 3 16.01 3zm0 21.7c-1.85 0-3.58-.5-5.08-1.38l-.36-.21-4.77 1.25 1.28-4.66-.24-.38a9.9 9.9 0 0 1-1.55-5.38c0-5.46 4.47-9.9 9.97-9.9 5.5 0 9.97 4.44 9.97 9.9 0 5.46-4.47 9.9-9.97 9.9zm5.46-7.4c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.46-.88-.78-1.47-1.75-1.65-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.6-.92-2.2-.24-.57-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.2 5.07 4.49.71.31 1.26.49 1.69.63.71.22 1.35.19 1.86.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
-    </svg>
-  </a>
-
-  <script src="script.js"></script>
 </body>
 
 </html>
